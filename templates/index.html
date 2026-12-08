@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Email Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>🎣 Phishing Email Analyzer <small>v1</small></h1>
+  <p class="warning"><strong>Defensive use only.</strong> Analyse emails <strong>you received</strong>.
+  This tool only reads the message — it never sends mail, never follows links
+  and never opens attachments. Never click a link or open an attachment in a
+  suspicious email: verify through the official website or phone number instead.</p>
+
+  {% if message %}<p class="message">{{ message }}</p>{% endif %}
+
+  <form action="{{ url_for('do_analyze') }}" method="post" enctype="multipart/form-data" class="card">
+    <label>Paste the full email (headers + body)</label>
+    <textarea name="email_text" rows="12" style="width:100%;box-sizing:border-box;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:0.6rem;" placeholder="From: ...&#10;Subject: ...&#10;&#10;Hello, ..."></textarea>
+    <div class="row">
+      <label>…or upload a .eml file:</label>
+      <input type="file" name="eml_file" accept=".eml">
+    </div>
+    <label><input type="checkbox" name="check_dns"> Check SPF / DMARC by DNS (needs internet; skipped offline)</label>
+    <div class="row"><button type="submit">Analyse</button></div>
+    <p class="sub">Try the samples:
+      <a href="{{ url_for('sample', name='phishing.eml') }}" target="_blank">phishing.eml</a> ·
+      <a href="{{ url_for('sample', name='legit.eml') }}" target="_blank">legit.eml</a>
+      (copy the text and paste it above)</p>
+  </form>
+
+  {% if result %}
+  <div class="card">
+    <h2>Result — Risk score: {{ result.risk_score }}/100</h2>
+    <p><strong>Verdict:</strong> {{ result.verdict }}</p>
+    <p><strong>Verdict (FR):</strong> {{ result.verdict_fr }}</p>
+    <p><strong>Subject:</strong> {{ result.subject }}</p>
+    <p><strong>Sender:</strong> {{ result.sender }}</p>
+    <table>
+      <tr><th>Check</th><th>Triggered</th><th>Points</th><th>Evidence / Advice</th></tr>
+      {% for f in result.findings %}
+      <tr>
+        <td>{{ f.title }}<br><span class="sub">{{ f.title_fr }}</span></td>
+        <td>{% if f.triggered %}<span class="fail">YES</span>{% else %}<span class="pass">no</span>{% endif %}</td>
+        <td>{{ f.points }}</td>
+        <td>{{ f.evidence }}{% if f.triggered %}<br><em>{{ f.advice }}<br>{{ f.advice_fr }}</em>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if result.links %}
+    <h3>Links found</h3>
+    <ul>{% for u in result.links %}<li>{{ u }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if result.attachments %}
+    <h3>Attachments</h3>
+    <ul>{% for a in result.attachments %}<li>{{ a.filename }} ({{ a.size }} bytes, sha256 {{ a.sha256[:16] }}…)</li>{% endfor %}</ul>
+    {% endif %}
+    <p><a class="btn" href="{{ url_for('report', analysis_id=result.id, format='md') }}">Download Markdown report</a></p>
+  </div>
+  {% endif %}
+
+  {% if history %}
+  <div class="card">
+    <h2>History</h2>
+    <table>
+      <tr><th>#</th><th>Subject</th><th>Sender</th><th>Risk</th><th>Verdict</th><th>Date</th><th></th></tr>
+      {% for h in history %}
+      <tr>
+        <td>{{ h.id }}</td><td>{{ h.subject }}</td><td>{{ h.sender }}</td>
+        <td>{{ h.risk_score }}/100</td><td>{{ h.verdict }}</td><td>{{ h.created_at }}</td>
+        <td><a href="{{ url_for('report', analysis_id=h.id) }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+
+  <footer class="signature"><img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed"><p>BY: KADIM Mohamed</p></footer>
+</main>
+</body>
+</html>

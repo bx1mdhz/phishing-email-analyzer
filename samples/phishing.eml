@@ -1,0 +1,37 @@
+From: "PayPal Support" <support@paypa1-secure.com>
+Reply-To: verification@paypa1-secure.net
+To: victim@example.com
+Subject: URGENT: Your PayPal account will be suspended - verify now
+Date: Mon, 1 Dec 2026 09:14:00 +0100
+Message-ID: <fake-12345@paypa1-secure.com>
+Authentication-Results: paypa1-secure.com; spf=fail; dkim=fail; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY42"
+
+--BOUNDARY42
+Content-Type: text/plain; charset="utf-8"
+
+Dear customer,
+
+URGENT - ACTION REQUIRED! We detected unauthorised access on your PayPal
+account. Your account will be closed within 24 hours if you do not act now.
+
+Click here to verify your account immediately:
+https://paypal-secure-login.com/verify?account=12345
+or use this link: http://bit.ly/3xPaypa1
+
+Please also download the attached security form and open it to confirm
+your identity.
+
+Final warning - limited time!
+
+PayPal Security Team
+
+--BOUNDARY42
+Content-Type: application/zip; name="security-form.zip"
+Content-Disposition: attachment; filename="security-form.zip"
+Content-Transfer-Encoding: base64
+
+UEsDBAoAAAAAAAEAAQAAAAAAAAAAAAAAABQAAABzZWN1cml0eS1mb3JtLnR4dA==
+
+--BOUNDARY42--

@@ -1,0 +1,27 @@
+From: "Atlas IT Services" <contact@atlas-it.ma>
+Reply-To: contact@atlas-it.ma
+To: client@example.com
+Subject: Your monthly maintenance report - November 2026
+Date: Mon, 1 Dec 2026 10:00:00 +0100
+Message-ID: <report-nov-2026@atlas-it.ma>
+Received: from mail.atlas-it.ma (mail.atlas-it.ma [203.0.113.10]) by mx.example.com
+Authentication-Results: atlas-it.ma; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+Here is your monthly maintenance report for November 2026.
+
+- All systems were up and running, no incidents.
+- Backups completed successfully every night.
+- Next maintenance window: Saturday 6 December, 09:00 - 11:00.
+
+You can read the full report on our website:
+https://atlas-it.ma/reports/november-2026
+
+If you have any question, just reply to this email or call us at
++212 5 28 00 00 00.
+
+Best regards,
+Atlas IT Services — Agadir, Morocco

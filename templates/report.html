@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phishing Report #{{ result.risk_score }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Phishing Email Analysis Report</h1>
+  <p><strong>Subject:</strong> {{ result.subject }}</p>
+  <p><strong>Sender:</strong> {{ result.sender }}</p>
+  <p><strong>Sender domain:</strong> {{ result.sender_domain or '(unknown)' }}</p>
+  <p><strong>Risk score:</strong> {{ result.risk_score }}/100</p>
+  <p><strong>Verdict:</strong> {{ result.verdict }} — {{ result.verdict_fr }}</p>
+  <p><strong>Date:</strong> {{ result.created_at }}</p>
+  <table>
+    <tr><th>Check</th><th>Triggered</th><th>Points</th><th>Evidence</th></tr>
+    {% for f in result.findings %}
+    <tr>
+      <td>{{ f.title }}</td>
+      <td>{% if f.triggered %}YES{% else %}no{% endif %}</td>
+      <td>{{ f.points }}</td>
+      <td>{{ f.evidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if result.links %}
+  <h2>Links found</h2>
+  <ul>{% for u in result.links %}<li>{{ u }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if result.attachments %}
+  <h2>Attachments</h2>
+  <ul>{% for a in result.attachments %}<li>{{ a.filename }} ({{ a.size }} bytes, sha256 {{ a.sha256[:16] }}…)</li>{% endfor %}</ul>
+  {% endif %}
+  <p><a href="{{ url_for('index') }}">← Back to dashboard</a></p>
+
+  <footer class="signature"><img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed"><p>BY: KADIM Mohamed</p></footer>
+</main>
+</body>
+</html>
